@@ -1,0 +1,142 @@
+{
+  "case": {
+    "scenario": "early",
+    "mode": "buffer",
+    "req_size": 32768,
+    "resp_size": 16384,
+    "frame_size": 4096
+  },
+  "wall_s": 0.232,
+  "exit_codes": {
+    "client": 0,
+    "proxy": 1,
+    "server": 1
+  },
+  "client": {
+    "args": {
+      "host": "127.0.0.1",
+      "port": 35261,
+      "req_size": 32768,
+      "resp_size": 16384,
+      "frame_size": 4096,
+      "read_delay": 0.0,
+      "timeout": 25.0
+    },
+    "connected_at_s": 0.000283,
+    "request_frames": 8,
+    "request_bytes_sent": 32768,
+    "sender_eof_at_s": 0.001387,
+    "sender_write_eof": "ok",
+    "response_frames": 0,
+    "response_bytes_received": 0,
+    "response_contiguous_valid_bytes": 0,
+    "response_end_seen": false,
+    "response_complete_match": false,
+    "reader_error": "ConnectionResetError: [Errno 104] Connection reset by peer",
+    "reader_finished_at_s": 0.006699
+  },
+  "proxy": {
+    "mode": "buffer",
+    "outcome": "error:s2c:ConnectionResetError",
+    "errors": [
+      {
+        "direction": "s2c",
+        "type": "ConnectionResetError",
+        "message": "[Errno 104] Connection reset by peer"
+      }
+    ],
+    "stats": {
+      "c2s": {
+        "frames": 8,
+        "data_bytes": 32768,
+        "end_seen": true,
+        "held_peak_bytes": 32808,
+        "drain_waits": 1,
+        "drain_wait_total_s": 3e-06,
+        "drain_wait_max_s": 3e-06
+      },
+      "s2c": {
+        "frames": 0,
+        "data_bytes": 0,
+        "end_seen": false,
+        "held_peak_bytes": 0,
+        "drain_waits": 0,
+        "drain_wait_total_s": 0.0,
+        "drain_wait_max_s": 0.0
+      }
+    },
+    "events": [
+      [
+        0.06492486200295389,
+        "[c2s] 客户端接入 ('127.0.0.1', 60774)，模式=buffer"
+      ],
+      [
+        0.06519098300486803,
+        "[c2s] 已连接后端 127.0.0.1:34747"
+      ],
+      [
+        0.06605888716876507,
+        "[c2s] 缓存帧 #1 4096 B，累计持有 4101 B"
+      ],
+      [
+        0.06606515101157129,
+        "[c2s] 缓存帧 #2 4096 B，累计持有 8202 B"
+      ],
+      [
+        0.06606868118979037,
+        "[c2s] 缓存帧 #3 4096 B，累计持有 12303 B"
+      ],
+      [
+        0.06607236317358911,
+        "[c2s] 缓存帧 #4 4096 B，累计持有 16404 B"
+      ],
+      [
+        0.06608017906546593,
+        "[c2s] 缓存帧 #5 4096 B，累计持有 20505 B"
+      ],
+      [
+        0.0660905260592699,
+        "[c2s] 缓存帧 #6 4096 B，累计持有 24606 B"
+      ],
+      [
+        0.06609511515125632,
+        "[c2s] 缓存帧 #7 4096 B，累计持有 28707 B"
+      ],
+      [
+        0.0661015601363033,
+        "[c2s] 缓存帧 #8 4096 B END，累计持有 32808 B"
+      ],
+      [
+        0.06614274415187538,
+        "[c2s] END 到达，一次性重放 32808 B，等待 drain"
+      ],
+      [
+        0.06615295307710767,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 32808 B"
+      ],
+      [
+        0.06827047513797879,
+        "[c2s] 方向 s2c 出错：ConnectionResetError: [Errno 104] Connection reset by peer"
+      ],
+      [
+        0.06828004913404584,
+        "[c2s] 连接收尾（RST 硬拆除）：s2c 方向异常 ConnectionResetError"
+      ]
+    ],
+    "rss_peak_kib": 19840
+  },
+  "server": {
+    "scenario": "early",
+    "events": [
+      [
+        0.1412144370842725,
+        "[server] 早断场景：直接 RST，不发送响应"
+      ]
+    ]
+  },
+  "stderr": {
+    "client": "",
+    "proxy": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/halfclose_proxy/proxy.py\", line 313, in <module>\n    main()\n  File \"/workspace/halfclose_proxy/proxy.py\", line 309, in main\n    asyncio.run(amain())\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 653, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/workspace/halfclose_proxy/proxy.py\", line 305, in amain\n    await server.serve_forever()\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 369, in serve_forever\n    await self._serving_forever_fut\nasyncio.exceptions.CancelledError\n",
+    "server": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/halfclose_proxy/server.py\", line 177, in <module>\n    main()\n  File \"/workspace/halfclose_proxy/server.py\", line 173, in main\n    asyncio.run(amain())\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 653, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/workspace/halfclose_proxy/server.py\", line 169, in amain\n    await server.serve_forever()\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 369, in serve_forever\n    await self._serving_forever_fut\nasyncio.exceptions.CancelledError\n"
+  }
+}

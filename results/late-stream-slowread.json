@@ -1,0 +1,208 @@
+{
+  "case": {
+    "scenario": "late",
+    "mode": "stream",
+    "req_size": 32768,
+    "resp_size": 16384,
+    "frame_size": 4096,
+    "delay": 0.8,
+    "client_read_delay": 0.02,
+    "label": "slowread"
+  },
+  "wall_s": 4.021,
+  "exit_codes": {
+    "client": 0,
+    "proxy": 1,
+    "server": 1
+  },
+  "client": {
+    "args": {
+      "host": "127.0.0.1",
+      "port": 34565,
+      "req_size": 32768,
+      "resp_size": 16384,
+      "frame_size": 4096,
+      "read_delay": 0.02,
+      "timeout": 25.0
+    },
+    "connected_at_s": 0.000302,
+    "request_frames": 8,
+    "request_bytes_sent": 32768,
+    "sender_eof_at_s": 0.001474,
+    "sender_write_eof": "ok",
+    "end_at_s": 0.864961,
+    "response_frames": 4,
+    "response_bytes_received": 16384,
+    "response_contiguous_valid_bytes": 16384,
+    "response_end_seen": true,
+    "response_complete_match": true,
+    "reader_error": null,
+    "reader_finished_at_s": 0.866462
+  },
+  "proxy": {
+    "mode": "stream",
+    "outcome": "ok",
+    "errors": [],
+    "stats": {
+      "c2s": {
+        "frames": 8,
+        "data_bytes": 32768,
+        "end_seen": true,
+        "held_peak_bytes": 4101,
+        "drain_waits": 8,
+        "drain_wait_total_s": 9e-06,
+        "drain_wait_max_s": 3e-06
+      },
+      "s2c": {
+        "frames": 4,
+        "data_bytes": 16384,
+        "end_seen": true,
+        "held_peak_bytes": 4101,
+        "drain_waits": 4,
+        "drain_wait_total_s": 1.7e-05,
+        "drain_wait_max_s": 1.5e-05
+      }
+    },
+    "events": [
+      [
+        0.06650314596481621,
+        "[c2s] 客户端接入 ('127.0.0.1', 47598)，模式=stream"
+      ],
+      [
+        0.06677779811434448,
+        "[c2s] 已连接后端 127.0.0.1:40035"
+      ],
+      [
+        0.0677262619137764,
+        "[c2s] 转发帧 #1 4096 B，等待 drain"
+      ],
+      [
+        0.06773641495965421,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.06775135407224298,
+        "[c2s] 转发帧 #2 4096 B，等待 drain"
+      ],
+      [
+        0.06775451707653701,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.06776284193620086,
+        "[c2s] 转发帧 #3 4096 B，等待 drain"
+      ],
+      [
+        0.06776569411158562,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.0677725390996784,
+        "[c2s] 转发帧 #4 4096 B，等待 drain"
+      ],
+      [
+        0.06777466693893075,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.06778732710517943,
+        "[c2s] 转发帧 #5 4096 B，等待 drain"
+      ],
+      [
+        0.06778895505703986,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.06780297192744911,
+        "[c2s] 转发帧 #6 4096 B，等待 drain"
+      ],
+      [
+        0.06780488393269479,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.0678134139161557,
+        "[c2s] 转发帧 #7 4096 B，等待 drain"
+      ],
+      [
+        0.06781519996002316,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.06782954791560769,
+        "[c2s] 转发帧 #8 4096 B END，等待 drain"
+      ],
+      [
+        0.0678340659942478,
+        "[c2s] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.0678346159402281,
+        "[c2s] 完成帧已交付对端（未被背压吞掉）"
+      ],
+      [
+        0.8701013529207557,
+        "[s2c] 转发帧 #1 4096 B，等待 drain"
+      ],
+      [
+        0.8701280581299216,
+        "[s2c] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.870153428055346,
+        "[s2c] 转发帧 #2 4096 B，等待 drain"
+      ],
+      [
+        0.8701570429839194,
+        "[s2c] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.8701685220003128,
+        "[s2c] 转发帧 #3 4096 B，等待 drain"
+      ],
+      [
+        0.870170796988532,
+        "[s2c] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.8701806899625808,
+        "[s2c] 转发帧 #4 4096 B END，等待 drain"
+      ],
+      [
+        0.8701848529744893,
+        "[s2c] drain 背压等待 0.0 ms，当前持有 4101 B"
+      ],
+      [
+        0.8701854969840497,
+        "[s2c] 完成帧已交付对端（未被背压吞掉）"
+      ],
+      [
+        0.8703252749983221,
+        "[c2s] 连接收尾（优雅半关闭）：双向 END 均已交付，优雅半关闭"
+      ]
+    ],
+    "rss_peak_kib": 20224
+  },
+  "server": {
+    "scenario": "late",
+    "events": [
+      [
+        0.13306714897044003,
+        "[server] 收到请求 END，共 8 帧 / 32768 B"
+      ],
+      [
+        0.13307707500644028,
+        "[server] 晚回场景：请求完整（32768 B），休眠 0.8s"
+      ],
+      [
+        0.9351007449440658,
+        "[server] 响应 END 已发出，共 4 帧 / 16384 B"
+      ]
+    ]
+  },
+  "stderr": {
+    "client": "",
+    "proxy": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/halfclose_proxy/proxy.py\", line 313, in <module>\n    main()\n  File \"/workspace/halfclose_proxy/proxy.py\", line 309, in main\n    asyncio.run(amain())\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 653, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/workspace/halfclose_proxy/proxy.py\", line 305, in amain\n    await server.serve_forever()\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 369, in serve_forever\n    await self._serving_forever_fut\nasyncio.exceptions.CancelledError\n",
+    "server": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/halfclose_proxy/server.py\", line 177, in <module>\n    main()\n  File \"/workspace/halfclose_proxy/server.py\", line 173, in main\n    asyncio.run(amain())\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 653, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/workspace/halfclose_proxy/server.py\", line 169, in amain\n    await server.serve_forever()\n  File \"/usr/lib/python3.11/asyncio/base_events.py\", line 369, in serve_forever\n    await self._serving_forever_fut\nasyncio.exceptions.CancelledError\n"
+  }
+}
